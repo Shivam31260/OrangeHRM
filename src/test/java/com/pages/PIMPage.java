@@ -8,7 +8,7 @@ public class PIMPage {
 
 	private By PIMMenu = By.xpath("//a[@href='/web/index.php/pim/viewPimModule']");
 	private By EmployeeName = By.xpath("//*[contains(@class, 'oxd-userdropdown-name')]");
-//	private By EmployeeId = ;
+	private By EmployeeId = ;
 
 	public PIMPage(WebDriver driver) {
 		this.driver = driver;
