@@ -1,62 +1,87 @@
 package com.pages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
-public class AdminPage {
+import com.base.*;
 
-    private WebDriver driver;
+public class AdminPage extends BasePage{
+
 
     // Locators
-    private By adminMenu = By.xpath("//*[contains(@class, 'oxd-main-menu-item')]");
-    private By usernameField = By.xpath("//label[text()='Username']/following::input[1]");
-    private By roleDropdown = By.xpath("//label[text()='User Role']/following::div[contains(@class, 'oxd-select-text')]");
-    private By statusDropdown = By.xpath("//label[text()='Status']/following::div[contains(@class, 'oxd-select-text')]");
-    private By employeeNameField = By.xpath("//label[text()='Employee Name']/following::input[1]");
-    private By firstSuggestion = By.xpath("//div[@role='listbox']//div[contains(@class, 'oxd-autocomplete-option')]");
-    private By searchButton = By.xpath("//*[contains(@class, 'oxd-button--secondary')]");
-    private By resultCard = By.xpath("//div[contains(@class, 'oxd-table-card')]");
+    
+    @FindBy(xpath="//*[contains(@class, 'oxd-main-menu-item')]")
+    private WebElement adminMenu;
+    
+    @FindBy(xpath="//label[text()='Username']/following::input[1]")
+    private WebElement usernameField;
+    
+    @FindBy(xpath="//label[text()='User Role']/following::div[contains(@class, 'oxd-select-text')]")
+    private WebElement roleDropdown;
+    
+    @FindBy(xpath="//label[text()='Status']/following::div[contains(@class, 'oxd-select-text')]")
+    private WebElement statusDropdown;
+    
+    @FindBy(xpath="//label[text()='Employee Name']/following::input[1]")
+    private WebElement employeeNameField;
+    
+    @FindBy(xpath="//div[@role='listbox']//div[contains(@class, 'oxd-autocomplete-option')]")
+    private WebElement firstSuggestion;
+    
+    @FindBy(xpath="//*[contains(@class, 'oxd-button--secondary')]")
+    private WebElement searchButton;
+    
+    @FindBy(xpath="//div[contains(@class, 'oxd-table-card')]")
+    private WebElement resultCard;
+    
 
-    // Constructor
-    public AdminPage(WebDriver driver) {
-        this.driver = driver;
-    }
 
     // Actions
     public void navigateToAdminModule() {
-        driver.findElement(adminMenu).click();
+//        driver.findElement(adminMenu).click();
+        click(adminMenu); 
     }
 
     public void enterUsername(String username) {
-        WebElement field = driver.findElement(usernameField);
-        field.click();
-        field.sendKeys(username);
+//        WebElement field = driver.findElement(usernameField);
+//        field.click();
+//        field.sendKeys(username);
+        click(usernameField); 
+        type(usernameField, username); 
     }
 
     public void selectUserRole(String role) {
-        driver.findElement(roleDropdown).click();
-        driver.findElement(By.xpath("//div[@role='listbox']//span[text()='" + role + "']")).click();
+    	click(roleDropdown);
+        WebElement options = driver.findElement(By.xpath("//div[@role='listbox']//span[text()='" + role + "']"));
+        click(options);
+
     }
 
     public void enterEmployeeName(String name) throws InterruptedException {
-        WebElement field = driver.findElement(employeeNameField);
-        field.click();
-        field.sendKeys(name);
+//        WebElement field = driver.findElement(employeeNameField);
+//        field.click();
+//        field.sendKeys(name);
+        click(employeeNameField);
+        type(employeeNameField,name);
         Thread.sleep(2000); // Optional: replace with WebDriverWait
-        driver.findElement(firstSuggestion).click();
+        click(firstSuggestion);
     }
 
     public void selectStatus(String status) {
-        driver.findElement(statusDropdown).click();
-        driver.findElement(By.xpath("//div[@role='listbox']//span[text()='" + status + "']")).click();
+    	click(statusDropdown);
+        WebElement options = driver.findElement(By.xpath("//div[@role='listbox']//span[text()='" + status + "']"));
+        click(options);
+
     }
 
     public void clickSearch() {
-        driver.findElement(searchButton).click();
+        click(searchButton);
     }
 
     public boolean isResultDisplayed() {
-        return driver.findElement(resultCard).isDisplayed();
+        String result= getText(resultCard);
+        if(!result.isEmpty()) {return true;}
+        return false;
     }
 }

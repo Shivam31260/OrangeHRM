@@ -36,3 +36,12 @@ Feature: OrangeHRM Login Functionality
     Examples:
       | rowNum |
       | 1      |
+      
+   Scenario: Search leave records with filters
+  	Given the user is logged into OrangeHRM and on the dashboard
+  	When the user navigates to the Leave tab
+  	And selects date range, leave status, leave type, employee name, and sub unit
+  	And clicks the Search button
+  	Then matching leave records should be displayed if available
+  
+  

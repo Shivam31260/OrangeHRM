@@ -1,6 +1,5 @@
 package com.base;
 
-import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -27,7 +26,6 @@ public class DriverManager {
 
 		        driver = new ChromeDriver(options);
 //		        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		        driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
 
 		        driver.manage().window().maximize();
 		    }

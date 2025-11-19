@@ -1,37 +1,43 @@
 package com.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.WebElement;
 
-public class LoginPage {
+import com.base.*;
 
-    private WebDriver driver;
+public class LoginPage extends BasePage{
+
 
     // Locators
-    private By usernameField = By.name("username");
-    private By passwordField = By.name("password");
-    private By loginButton = By.xpath("//button[@type='submit']");
-    private By errorMessage = By.xpath("//p[contains(@class,'oxd-alert-content-text')]");
+    @FindBy(name="username")
+    private WebElement usernameField;
+    
+    @FindBy(name="password")
+    private WebElement passwordField;
+    
+    @FindBy(xpath="//button[@type='submit']")
+    private WebElement loginButton;
+    
+    @FindBy(xpath="//p[contains(@class,'oxd-alert-content-text')]")
+    private WebElement errorMessage;
 
     // Constructor
-    public LoginPage(WebDriver driver) {
-        this.driver = driver;
-    }
 
     // Actions
     public void enterUsername(String username) {
-        driver.findElement(usernameField).sendKeys(username);
+//        driver.findElement(usernameField).sendKeys(username);
+        type(usernameField, username); 
     }
 
     public void enterPassword(String password) {
-        driver.findElement(passwordField).sendKeys(password);
+        type(passwordField, password); 
     }
 
     public void clickLogin() {
-        driver.findElement(loginButton).click();
+        click(loginButton); 
     }
 
     public String getErrorMessage() {
-        return driver.findElement(errorMessage).getText();
+        return getText(errorMessage);
     }
 }
