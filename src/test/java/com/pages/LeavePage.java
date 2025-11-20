@@ -3,28 +3,30 @@ package com.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
-public class LeavePage {
+import com.base.*;
 
-	private WebDriver driver;
-
-	private By from_date = By.cssSelector("input.oxd-input.oxd-input--active");
-
-
-	public LeavePage(WebDriver driver) {
-		this.driver = driver;
-	}
+public class LeavePage extends BasePage{
 
 	// Locators
-	private By leave = By.xpath("//span[text()='Leave']");
+	@FindBy(xpath="//span[text()='Leave']")
+	private WebElement leave;
+
+	@FindBy(xpath="//input[contains(@class, 'oxd-input') and contains(@class, 'oxd-input--active')]")
+	private WebElement from_date;
+
+
+
 
 	public void navigateToLeaveModule() {
-		driver.findElement(leave).click();
+		click(leave);
 	}
 	public void From_date() {
-		WebElement dateInput = driver.findElement(from_date);
-		dateInput.clear();
-		dateInput.sendKeys("2025-01-05");
+		
+		clear(from_date);
+		type(from_date,"2025-01-05");
+
 	}
 
 }

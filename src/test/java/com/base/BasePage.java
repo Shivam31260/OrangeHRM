@@ -1,5 +1,6 @@
 package com.base;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -22,7 +23,14 @@ public abstract class BasePage {
 		wait.waitForClickable(element);
 		element.click();
 	}
-
+	protected void clear(WebElement element) {
+		wait.waitForClickable(element);
+		element.clear();
+	}
+//	protected WebElement find_Element(WebElement element) {
+//		WebElement result = driver.findElement((By) element);
+//		return result;
+//	}
 
 	protected void type(WebElement element, String text) {
 		wait.waitForVisible(element);

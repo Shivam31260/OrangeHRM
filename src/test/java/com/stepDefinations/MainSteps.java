@@ -20,7 +20,7 @@ public class MainSteps {
 //	private LoginPage loginPage = new LoginPage(driver);
 //	private AdminPage adminPage = new AdminPage(driver);
 //	private PIMPage PIMPage = new PIMPage(driver);
-	private LeavePage LeavePage = new LeavePage(driver);
+//	private LeavePage LeavePage = new LeavePage(driver);
 
 	private ExcelUtils excelUtils;
 	private int currentRow;
@@ -209,12 +209,12 @@ public class MainSteps {
 	// -------------------- Leave SCENARIO --------------------
 	@When("the user navigates to the Leave tab")
 	public void navigates_to_the_leave_tab() {
-		LeavePage.navigateToLeaveModule();
+		TestContext.leave.navigateToLeaveModule();
 	}
 
 	@When("selects date range, leave status, leave type, employee name, and sub unit")
 	public void selects_date_range_leave_status_leave_type_employee_name_and_sub_unit() {
-		LeavePage.From_date();
+		TestContext.leave.From_date();
 
 	}
 
